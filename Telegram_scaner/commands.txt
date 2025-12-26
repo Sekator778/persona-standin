@@ -1,0 +1,27 @@
+cd C:\Telegram_scaner
+docker compose build scanner
+
+:: first interactive login (if not done yet)
+docker compose run --rm -it -v "%cd%\data:/app/data" scanner
+:: mac
+docker compose run --rm -it -v "$(pwd)/data:/app/data" scanner
+
+
+:: scanner (in background)
+docker compose up -d scanner
+
+:: join candidates
+docker compose run --rm -v "%cd%\data:/app/data" scanner python joiner.py
+:: mac
+docker compose run --rm -v "$(pwd)/data:/app/data" scanner python joiner.py
+
+
+:: discover - process candidate queue
+docker compose run --rm -v "%cd%\data:/app/data" scanner python discover.py
+:: mac
+docker compose run --rm -v "$(pwd)/data:/app/data" scanner python discover.py
+
+:: report
+docker compose run --rm -v "%cd%\logs:/app/logs" scanner python report.py
+::mac
+docker compose run --rm -v "$(pwd)/logs:/app/logs" scanner python report.py

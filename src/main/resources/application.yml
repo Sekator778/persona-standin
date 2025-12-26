@@ -1,0 +1,231 @@
+# =============================================================================
+# BASE CONFIGURATION - Common settings for all environments
+# =============================================================================
+# This file contains non-sensitive configuration shared across environments.
+# Sensitive data should be provided via environment variables or external config.
+
+server:
+  port: ${SERVER_PORT:8099}
+  shutdown: graceful
+
+app:
+  http:
+    enabled: ${APP_HTTP_ENABLED:false}
+
+# External API Configuration (credentials via environment variables)
+openai:
+  apiKey: ${OPENAI_API_KEY:}
+
+deepseek:
+  apiKey: ${DEEPSEEK_API_KEY:}
+  apiUrl: ${DEEPSEEK_API_URL:https://api.deepseek.com/chat/completions}
+  model: ${DEEPSEEK_MODEL:deepseek-chat}
+  historyLimit: ${DEEPSEEK_HISTORY_LIMIT:30}
+  contextLimit: ${DEEPSEEK_CONTEXT_LIMIT:10}
+  requestTimeoutSeconds: ${DEEPSEEK_TIMEOUT:90}
+  default:
+    maxTokens: ${DEEPSEEK_MAX_TOKENS:1000}
+    temperature: ${DEEPSEEK_TEMPERATURE:0.7}
+
+# Enhanced LLM Service Configuration
+llm:
+  service:
+    enhanced:
+      enabled: true        # Enable enhanced LLM service with templates and personalization
+    humanization:
+      enabled: ${LLM_HUMANIZATION_ENABLED:true}
+    multiStage:
+      enabled: ${LLM_MULTI_STAGE_ENABLED:true}
+
+# Telegram API Configuration (credentials via environment variables)
+telegram:
+  api:
+    id: ${TELEGRAM_API_ID:}
+    hash: ${TELEGRAM_API_HASH:}
+  phoneNumber: ${TELEGRAM_PHONE_NUMBER:}
+  sessionDirectory: ${TELEGRAM_SESSION_DIR:./sessions}
+
+bot:
+  persona-ids: "[25147715]"
+
+# TDLib Configuration
+tdlib:
+  databaseDirectory: ${TDLIB_DB_DIR:./tdlib_db}
+  filesDirectory: ${TDLIB_FILES_DIR:./tdlib_files}
+
+# Spring Framework Configuration
+spring:
+  application:
+    name: persona-standin
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: expireAfterWrite=30m
+
+  # R2DBC Configuration
+  r2dbc:
+    url: r2dbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:news_aggregator_db}?schema=tgscan,bot,public
+    username: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+    pool:
+      enabled: true
+      initial-size: 10
+      max-size: ${DATABASE_POOL_SIZE:50}
+      max-idle-time: 30m
+      max-acquire-time: 60s
+      max-create-connection-time: 60s
+      validation-query: "SELECT 1"
+
+  # Liquibase Configuration (still requires JDBC)
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: ${LIQUIBASE_ENABLED:true}
+    url: jdbc:postgresql://${DATABASE_HOST:localhost}:${DATABASE_PORT:5432}/${DATABASE_NAME:news_aggregator_db}?currentSchema=bot
+    user: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+    default-schema: bot
+
+  # Kafka Configuration
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP:persona-standin}
+      auto-offset-reset: ${KAFKA_AUTO_OFFSET_RESET:earliest}
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+# Application-specific Configuration
+kafka:
+  topic:
+    incoming-messages: ${KAFKA_TOPIC_INCOMING:telegram}
+
+# Media Storage Configuration
+media:
+  storageDirectory: ${MEDIA_STORAGE_DIR:./media}
+  maxFileSize: ${MEDIA_MAX_FILE_SIZE:50MB}
+  allowedTypes: ${MEDIA_ALLOWED_TYPES:image/*,video/*,audio/*,application/pdf}
+
+# Logging Configuration
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:INFO}
+    org.springframework: WARN
+    io.github.sekator778.personastandin: ${LOG_LEVEL_APP:DEBUG}
+    io.github.sekator778.personastandin.service: ${LOG_LEVEL_SERVICE:DEBUG}
+    io.github.sekator778.personastandin.service.decision: DEBUG
+    io.github.sekator778.personastandin.service.generation: DEBUG
+    io.github.sekator778.personastandin.service.orchestration: DEBUG
+    org.springframework.web: ${LOG_LEVEL_WEB:DEBUG}
+    org.hibernate.SQL: ${LOG_LEVEL_SQL:WARN}
+    org.hibernate.type.descriptor.sql: WARN
+    org.apache.kafka: WARN
+    liquibase: WARN
+    io.r2dbc.pool: WARN
+    org.springframework.kafka.listener.KafkaMessageListenerContainer: ${LOG_LEVEL_KAFKA:ERROR}
+
+# Humanization Configuration
+humanization:
+  # Anti-detection settings
+  anti-detection:
+    enabled: ${HUMANIZATION_ANTI_DETECTION_ENABLED:true}
+    emergency-threshold: ${HUMANIZATION_EMERGENCY_THRESHOLD:0.7}
+    pattern-reset-interval: ${HUMANIZATION_PATTERN_RESET_INTERVAL:24h}
+
+  # Response timing settings
+  timing:
+    min-delay: ${HUMANIZATION_MIN_DELAY:1000}
+    max-delay: ${HUMANIZATION_MAX_DELAY:8000}
+    typing-speed: ${HUMANIZATION_TYPING_SPEED:50}  # ms per character
+    variation-factor: ${HUMANIZATION_VARIATION_FACTOR:0.3}
+
+  # User profiling settings
+  profiling:
+    min-messages-for-reliability: ${HUMANIZATION_MIN_MESSAGES:10}
+    confidence-threshold: ${HUMANIZATION_CONFIDENCE_THRESHOLD:0.2}
+    profile-update-enabled: ${HUMANIZATION_PROFILE_UPDATE:true}
+
+  # Response variation settings
+  variations:
+    weight-randomization: ${HUMANIZATION_WEIGHT_RANDOMIZATION:true}
+    usage-tracking: ${HUMANIZATION_USAGE_TRACKING:true}
+    max-recent-usage-hours: ${HUMANIZATION_MAX_RECENT_HOURS:1}
+
+# Startup Chat Synchronization Configuration
+startup:
+  sync:
+    enabled: ${STARTUP_SYNC_ENABLED:true}
+    default-depth-days: ${STARTUP_SYNC_DEPTH_DAYS:30}
+    max-concurrent-syncs: ${STARTUP_SYNC_MAX_CONCURRENT:3}
+    timeout-minutes: ${STARTUP_SYNC_TIMEOUT_MINUTES:60}
+    discovery-method: ${STARTUP_SYNC_DISCOVERY_METHOD:database}  # Options: database, tdlib
+
+# Scheduler Configuration
+scheduler:
+  chat-discovery:
+    enabled: ${SCHEDULER_CHAT_DISCOVERY_ENABLED:true}
+    timeout-minutes: ${SCHEDULER_CHAT_DISCOVERY_TIMEOUT:10}
+
+# Response rate limits (response pipeline)
+rate-limits:
+  daily-reset:
+    cron: ${RATE_LIMITS_DAILY_RESET_CRON:0 0 2 * * ?}
+    zone: ${RATE_LIMITS_DAILY_RESET_ZONE:Europe/Berlin}
+  daily:
+    block-cache:
+      max-minutes: ${RATE_LIMITS_DAILY_BLOCK_CACHE_MAX_MINUTES:1440}
+
+# Python Scanner Integration Configuration
+python:
+  scheduler:
+    enabled: ${PYTHON_SCHEDULER_ENABLED:true}
+    concurrent-execution: ${PYTHON_CONCURRENT_EXECUTION:false}
+    full-workflow:
+      rate: ${PYTHON_FULL_WORKFLOW_RATE:7200000}  # 2 hours
+    quick-join:
+      rate: ${PYTHON_QUICK_JOIN_RATE:1800000}     # 30 minutes
+    daily-maintenance:
+      cron: ${PYTHON_DAILY_MAINTENANCE_CRON:0 0 3 * * ?}  # 3:00 AM daily
+  scanner:
+    directory: ${PYTHON_SCANNER_DIR:./Telegram_scaner}
+    timeout-minutes: ${PYTHON_TIMEOUT_MINUTES:30}
+    docker:
+      enabled: ${PYTHON_DOCKER_ENABLED:true}
+
+# Events & Alerts Configuration (Stage 2.x + 3)
+events:
+  watcher:
+    enabled: ${EVENTS_WATCHER_ENABLED:true}
+    poll-interval-ms: ${EVENTS_POLL_INTERVAL:30000}  # 30 seconds
+    min-confidence: ${EVENTS_MIN_CONFIDENCE:0.5}
+    min-severity: ${EVENTS_MIN_SEVERITY:medium}       # Options: low, medium, high
+    batch-size: ${EVENTS_BATCH_SIZE:10}
+    ttl-minutes: ${EVENTS_TTL_MINUTES:10}             # Deduplication window
+  publisher:
+    enabled: ${EVENTS_PUBLISHER_ENABLED:true}
+    poll-interval-ms: ${EVENTS_PUBLISHER_POLL_INTERVAL:5000}  # 5 seconds
+    batch-size: ${EVENTS_PUBLISHER_BATCH_SIZE:10}
+
+# Pending Response Queue Configuration
+pending-response:
+  scheduler:
+    enabled: ${PENDING_RESPONSE_SCHEDULER_ENABLED:true}
+    initial-delay-ms: ${PENDING_RESPONSE_INITIAL_DELAY:10000}           # 10 seconds
+    check-eligible-interval-ms: ${PENDING_RESPONSE_CHECK_INTERVAL:30000}  # 30 seconds - check for eligible responses
+    mark-expired-interval-ms: ${PENDING_RESPONSE_EXPIRE_INTERVAL:300000}  # 5 minutes - mark expired responses
+    cleanup-interval-ms: ${PENDING_RESPONSE_CLEANUP_INTERVAL:3600000}     # 1 hour - cleanup expired from DB
+    check-threshold-interval-ms: ${PENDING_RESPONSE_THRESHOLD_INTERVAL:60000}  # 1 minute - check threshold reached
+
+# Actuator Configuration (for monitoring)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${MANAGEMENT_ENDPOINTS:health,info,metrics}
+  endpoint:
+    health:
+      show-details: ${MANAGEMENT_HEALTH_DETAILS:when-authorized}

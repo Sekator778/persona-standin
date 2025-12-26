@@ -1,0 +1,112 @@
+databaseChangeLog:
+  # =================================================================
+  # PRODUCTION-READY CHANGELOG (Optimized for Fresh Database)
+  # =================================================================
+  # This is the consolidated changelog for clean database deployment.
+  # All fixes, incremental changes, and data migrations have been
+  # incorporated into base changesets for optimal initial setup.
+  # =================================================================
+
+  # Core Foundation
+  - include:
+      file: db/changelog/changes/001-core-users-and-channels.yaml
+
+  - include:
+      file: db/changelog/changes/012-tgscan-support.yaml
+
+  - include:
+      file: db/changelog/changes/002-chat-config-stack.yaml
+
+  - include:
+      file: db/changelog/changes/003-messages.yaml
+
+  # Feature Tables
+  - include:
+      file: db/changelog/changes/004-humanization.yaml
+
+  - include:
+      file: db/changelog/changes/005-search.yaml
+
+  - include:
+      file: db/changelog/changes/006-sync.yaml
+
+  - include:
+      file: db/changelog/changes/007-llm-query-log.yaml
+
+  # Message Ranking System
+  - include:
+      file: db/changelog/changes/010-add-ranking-to-existing-tables.yaml
+
+  - include:
+      file: db/changelog/changes/008-message-importance.yaml
+
+  - include:
+      file: db/changelog/changes/016-channel-scoring.yaml
+
+  # Events & Alerts System (Consolidated)
+  - include:
+      file: db/changelog/changes/017-events-alerts-complete.yaml
+
+  - include:
+      file: db/changelog/changes/022-post-subscriptions.yaml
+
+  - include:
+      file: db/changelog/changes/024-events-use-bot-messages.yaml
+
+  # Advanced Features
+  - include:
+      file: db/changelog/changes/015-pending-response-queue.yaml
+
+  - include:
+      file: db/changelog/changes/026-sync-run-log.yaml
+
+  - include:
+      file: db/changelog/changes/027-problematic-chats.yaml
+
+  - include:
+      file: db/changelog/changes/028-optimize-query-indexes.yaml
+
+  # Channel Processing Pipeline (Consolidated)
+  - include:
+      file: db/changelog/changes/029-channel-processing-complete.yaml
+
+  # Multi-Bot Support
+  - include:
+      file: db/changelog/changes/031-bot-instance-support.yaml
+
+  # Chat Message Statistics (Optimized)
+  - include:
+      file: db/changelog/changes/032-chat-message-stats.yaml
+
+  - include:
+      file: db/changelog/changes/033-channel-send-permissions.yaml
+
+  - include:
+      file: db/changelog/changes/034-unique-default-response-template.yaml
+
+  - include:
+      file: db/changelog/changes/035-bot-personas.yaml
+
+  - include:
+      file: db/changelog/changes/036-channels-bot-instance-array.yaml
+
+  - include:
+      file: db/changelog/changes/037-pending-response-config.yaml
+
+  - include:
+      file: db/changelog/changes/038-rate-limits-unify-daily-and-delay.yaml
+
+  - include:
+      file: db/changelog/changes/039-drop-legacy-chat-config-rate-fields.yaml
+
+  - include:
+      file: db/changelog/changes/040-chat-config-multi-stage.yaml
+
+  - include:
+      file: db/changelog/changes/041-pending-response-unique-active.yaml
+
+  - include:
+      file: db/changelog/changes/042-chat-config-drop-bot-instance.yaml
+
+  - include:
+      file: db/changelog/changes/043-pending-response-unique-active-sending.yaml

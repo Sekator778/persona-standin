@@ -1,0 +1,112 @@
+## 1) Repository and base structure
+
+* [ ] Clear repository name and short description in GitHub.
+* [ ] Tags/Topics are set (for example: `java`, `spring`, `telegram-bot`, `tdlib`, `kafka`, etc.).
+* [x] Root has `README.md`, `LICENSE`, `.gitignore`.
+* [x] `CHANGELOG.md` exists (if the project is not a "toy") or there is a clear release policy.
+* [x] `docs/` folder exists for extended documentation (if it grows).
+* [ ] No clutter: `target/`, `build/`, `.idea/`, `*.iml`, `.DS_Store`, `.env`, `*.key`, etc.
+
+---
+
+## 2) README: minimal expectations
+
+* [x] First 10 lines: what it is, why it exists, who it helps.
+* [x] Quickstart: 3-6 commands to run (local/Docker).
+* [x] Usage example (CLI / API / snippets).
+* [x] Requirements: Java version, OS, dependencies, external services.
+* [x] Configuration: how parameters are set (env, yaml, files), which are required.
+* [x] "Development" section (how to build/test).
+* [x] "Roadmap" or "Planned features" section (optional).
+* [x] Contact channel: Issues/Discussions, rules for bug reports.
+
+---
+
+## 3) Licensing and legal hygiene
+
+* [x] `LICENSE` is chosen intentionally (MIT/Apache-2.0/GPL, etc.).
+* [x] README clearly states the project license.
+* [x] Authorship/copyright is declared (if needed).
+* [ ] Verified: no code/artifacts that cannot be published (work fragments, NDA, corporate pieces).
+* [ ] Dependency licenses are compatible (especially for commercial use).
+
+---
+
+## 4) Security: most critical for open source
+
+* [x] No secrets in the repository (tokens, passwords, keys, private certs).
+* [x] `.env.example` or `application-example.yml` added instead of real secrets.
+* [x] `.gitignore` covers all secret/local files.
+* [ ] GitHub Secret Scanning enabled (if available).
+* [x] `SECURITY.md` exists (how to report vulnerabilities).
+* [x] Described how to store secrets safely (env vars, GitHub Secrets, AWS Secrets Manager, etc.).
+* [x] (If applicable) Threat model in two paragraphs: what data is processed, what is not logged.
+
+---
+
+## 5) Code quality and style
+
+* [ ] Autoformatting and style are enforced (EditorConfig / Checkstyle / Spotless).
+* [ ] No unexplained "magic" in the project (especially in build scripts).
+* [ ] Linter/formatter runs in CI.
+* [ ] Logs do not contain personal data/secrets.
+* [x] Configs are split: `dev/test/prod` (or via profiles).
+
+---
+
+## 6) Build, tests, reproducibility
+
+* [ ] `mvn test` / `gradle test` passes on a clean machine.
+* [x] Java version is pinned (toolchain / `.java-version` / README).
+* [x] Minimal tests exist (unit + at least 1-2 integration tests if needed).
+* [ ] If external services are needed (Postgres/Kafka), there is a `docker-compose.yml` for dev.
+* [x] There is a "smoke check" command: `make test` / `./gradlew check` / `mvn -q test`.
+
+---
+
+## 7) CI/CD on GitHub Actions
+
+* [x] Workflow: build + test on push/PR.
+* [x] Dependency cache enabled.
+* [ ] Formatting/linter checks enabled.
+* [ ] (Optional) Code coverage and badge in README.
+* [ ] (Optional) Release workflow: tags -> build artifacts -> GitHub Release.
+
+---
+
+## 8) Contribution and process
+
+* [x] `CONTRIBUTING.md` (how to open a PR, commit style, running tests).
+* [x] Issue/PR templates (`.github/ISSUE_TEMPLATE`, `pull_request_template.md`).
+* [x] Clear branch policy: `main` + feature branches.
+* [x] Code review rules are clear (at minimum: "PR required, no direct pushes to main").
+* [ ] Issue labels are configured (bug, enhancement, question).
+
+---
+
+## 9) Releases and compatibility
+
+* [x] SemVer (at least as stated intent).
+* [ ] `CHANGELOG.md` is updated for releases.
+* [ ] Release tags match version (`v1.2.3`).
+* [ ] If this is a library: artifact publishing (Maven Central/GitHub Packages) is described.
+
+---
+
+## 10) Reputation and "showcase" elements
+
+* [ ] Badges in README: build status, license, version (optional).
+* [ ] Screenshots/architecture diagram (if it helps understanding).
+* [x] Example configuration and "example scenario" (especially for userbot/bots).
+* [ ] GitHub Discussions enabled (if you want community discussion).
+
+---
+
+## Minimal "must-have" set (if doing only the essentials)
+
+* [x] README with Quickstart
+* [x] LICENSE
+* [x] .gitignore + no secrets
+* [x] CI: build+test on PR
+* [x] CONTRIBUTING + Issue/PR templates (at least simple ones)
+* [x] SECURITY.md (if the project is actually used)

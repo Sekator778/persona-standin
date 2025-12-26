@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <!-- Main application log file -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/app.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [%X{traceId} %X{chatId} %X{messageId} %X{pipeline}] - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/app-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Telegram interactions log file -->
+    <appender name="TELEGRAM_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/telegram-interactions.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [%X{traceId} %X{chatId} %X{messageId} %X{pipeline}] - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/telegram-interactions-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Telegram connection coordinator log file -->
+    <appender name="TELEGRAM_COORDINATOR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/telegram-connection-coordinator.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/telegram-connection-coordinator-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- LLM interactions log file -->
+    <appender name="LLM_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/llm-interactions.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [%X{traceId} %X{chatId} %X{messageId} %X{pipeline}] - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/llm-interactions-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Synchronization log file -->
+    <appender name="SYNC_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/sync-operations.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/sync-operations-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Search functionality log file -->
+    <appender name="SEARCH_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/search-operations.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} [%X{traceId} %X{chatId} %X{messageId} %X{pipeline}] - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/search-operations-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Admin and Configuration log file -->
+    <appender name="ADMIN_CONFIG_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/admin-config.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/admin-config-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Frontend admin UI interactions log file -->
+    <appender name="FRONTEND_UI_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/frontend-ui.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/frontend-ui-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Python Discovery and Integration log file -->
+    <appender name="PYTHON_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/python-integration.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/python-integration-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Pending responses / queue log file -->
+    <appender name="PENDING_RESPONSE_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/pending-responses.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/pending-responses-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Spring properties for configurable log levels -->
+    <springProperty scope="context" name="telegramLogLevel" source="logging.level.io.github.sekator778.personastandin.telegram" defaultValue="INFO"/>
+    <springProperty scope="context" name="llmLogLevel" source="logging.level.io.github.sekator778.personastandin.llm" defaultValue="INFO"/>
+    <springProperty scope="context" name="syncLogLevel" source="logging.level.io.github.sekator778.personastandin.sync" defaultValue="INFO"/>
+    <springProperty scope="context" name="searchLogLevel" source="logging.level.io.github.sekator778.personastandin.search" defaultValue="INFO"/>
+    <springProperty scope="context" name="adminConfigLogLevel" source="logging.level.io.github.sekator778.personastandin.adminconfig" defaultValue="INFO"/>
+    <springProperty scope="context" name="pythonLogLevel" source="logging.level.io.github.sekator778.personastandin.python" defaultValue="DEBUG"/>
+    <springProperty scope="context" name="pendingResponseLogLevel" source="logging.level.io.github.sekator778.personastandin.queue" defaultValue="INFO"/>
+    <springProperty scope="context" name="messagePersistenceLogLevel" source="logging.level.io.github.sekator778.personastandin.service.persistence.MessagePersistenceServiceImpl" defaultValue="INFO"/>
+
+    <!-- Loggers for specific functional areas -->
+    <logger name="io.github.sekator778.personastandin.service.TelegramListenerService" level="${telegramLogLevel}" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+        <appender-ref ref="SYNC_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.BotInfoService" level="${telegramLogLevel}" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.controller.TelegramDebugController" level="${telegramLogLevel}" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.config.BotConfig" level="${telegramLogLevel}" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.service.TelegramConnectionCoordinator" level="INFO">
+        <appender-ref ref="TELEGRAM_COORDINATOR_FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.service.llm" level="${llmLogLevel}" additivity="false">
+        <appender-ref ref="LLM_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.humanization" level="${llmLogLevel}" additivity="false">
+        <appender-ref ref="LLM_FILE"/>
+    </logger>
+    <logger name="llm.payload" level="DEBUG" additivity="false">
+        <appender-ref ref="LLM_FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.service.sync" level="${syncLogLevel}" additivity="false">
+        <appender-ref ref="SYNC_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.startup" level="${syncLogLevel}" additivity="false">
+        <appender-ref ref="SYNC_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.messagesync" level="${syncLogLevel}" additivity="false">
+        <appender-ref ref="SYNC_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.scheduler.MessageSyncScheduler" level="${syncLogLevel}" additivity="false">
+        <appender-ref ref="SYNC_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.cache.SyncEnabledChatsCache" level="${syncLogLevel}" additivity="false">
+        <appender-ref ref="SYNC_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.controller.SyncController" level="${syncLogLevel}" additivity="false">
+        <appender-ref ref="SYNC_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.controller.StartupSyncController" level="${syncLogLevel}" additivity="false">
+        <appender-ref ref="SYNC_FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.service.search" level="${searchLogLevel}" additivity="false">
+        <appender-ref ref="SEARCH_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.controller.SearchController" level="${searchLogLevel}" additivity="false">
+        <appender-ref ref="SEARCH_FILE"/>
+    </logger>
+    <logger name="frontend.ui" level="INFO" additivity="false">
+        <appender-ref ref="FRONTEND_UI_FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.service.admin" level="${adminConfigLogLevel}" additivity="false">
+        <appender-ref ref="ADMIN_CONFIG_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.config" level="${adminConfigLogLevel}" additivity="false">
+        <appender-ref ref="ADMIN_CONFIG_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.controller.AdminController" level="${adminConfigLogLevel}" additivity="false">
+        <appender-ref ref="ADMIN_CONFIG_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.controller.ConfigController" level="${adminConfigLogLevel}" additivity="false">
+        <appender-ref ref="ADMIN_CONFIG_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.controller.PersonaController" level="${adminConfigLogLevel}" additivity="false">
+        <appender-ref ref="ADMIN_CONFIG_FILE"/>
+    </logger>
+
+    <!-- Orchestration (prompt building, pipelines) to LLM log -->
+    <logger name="io.github.sekator778.personastandin.service.orchestration" level="${llmLogLevel}" additivity="false">
+        <appender-ref ref="LLM_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Response rate limit gate (fast-fail + daily counters) -->
+    <logger name="io.github.sekator778.personastandin.service.ratelimit" level="${llmLogLevel}" additivity="false">
+        <appender-ref ref="LLM_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Python integration and discovery workflow loggers -->
+    <logger name="io.github.sekator778.personastandin.service.python" level="${pythonLogLevel}" additivity="false">
+        <appender-ref ref="PYTHON_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.scheduler.PythonWorkflowScheduler" level="${pythonLogLevel}" additivity="false">
+        <appender-ref ref="PYTHON_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.controller.PythonWorkflowController" level="${pythonLogLevel}" additivity="false">
+        <appender-ref ref="PYTHON_FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.ranking" level="${pythonLogLevel}" additivity="false">
+        <appender-ref ref="PYTHON_FILE"/>
+    </logger>
+
+    <!-- Bootstrap and primary-instance routing -->
+    <logger name="io.github.sekator778.personastandin.config.BotInstanceProvider" level="INFO" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.TelegramClientManager" level="INFO" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.config.TelegramClientConfig" level="INFO" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Join/subscribe operations should be easy to find -->
+    <logger name="io.github.sekator778.personastandin.service.channels.pipeline.ChannelIngestionServiceImpl" level="INFO" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+        <appender-ref ref="SYNC_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    <logger name="io.github.sekator778.personastandin.service.maintenance.PrimaryChannelLinkService" level="INFO" additivity="false">
+        <appender-ref ref="TELEGRAM_FILE"/>
+        <appender-ref ref="SYNC_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.service.queue" level="${pendingResponseLogLevel}" additivity="false">
+        <appender-ref ref="PENDING_RESPONSE_FILE"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.service.persistence.MessagePersistenceServiceImpl" level="${messagePersistenceLogLevel}" additivity="false">
+        <appender-ref ref="FILE"/>
+        <appender-ref ref="SYNC_FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.scheduler.EventPublisherScheduler" level="ERROR" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <logger name="io.github.sekator778.personastandin.scheduler.EventWatcherScheduler" level="ERROR" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Root logger for all other logs -->
+    <root level="INFO">
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>

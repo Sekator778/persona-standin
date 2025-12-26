@@ -1,0 +1,70 @@
+# =============================================================================
+# REMOTE ENVIRONMENT CONFIGURATION (EXAMPLE)
+# =============================================================================
+# This profile is an example of a non-local deployment.
+# Provide all secrets via environment variables; do not commit real values.
+
+spring:
+
+  # Remote R2DBC Configuration
+  r2dbc:
+    url: ${DATABASE_R2DBC_URL:r2dbc:postgresql://localhost:5432/news_aggregator_db?schema=bot}
+    username: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+  
+  # Remote Liquibase Settings
+  liquibase:
+    url: ${DATABASE_JDBC_URL:jdbc:postgresql://localhost:5432/news_aggregator_db?schema=bot} # Liquibase still needs a JDBC URL
+    user: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+
+# Chia Server Configuration
+server:
+  port: 8099
+
+# API Keys
+openai:
+  apiKey: ${OPENAI_API_KEY:}
+
+deepseek:
+  apiKey: ${DEEPSEEK_API_KEY:}
+
+# Telegram Configuration
+telegram:
+  api:
+    id: ${TELEGRAM_API_ID:}
+    hash: ${TELEGRAM_API_HASH:}
+  phoneNumber: ${TELEGRAM_PHONE_NUMBER:}
+  allowedCommandChatId: ${TELEGRAM_ALLOWED_COMMAND_CHAT_ID:}
+
+# Chia LLM Configuration
+llm:
+  service:
+    enhanced:
+      enabled: true
+
+# Development Logging
+logging:
+  level:
+    org.springframework.data.r2dbc: ERROR
+    io.github.sekator778.personastandin.service: DEBUG
+    org.springframework.web: ERROR
+    org:
+      springframework:
+        beans: ERROR
+        context: ERROR
+        r2dbc: ERROR
+        transaction: ERROR
+    io.r2dbc: ERROR
+    io.github.sekator778.personastandin.service.KafkaMessageConsumerService: ERROR
+    io.github.sekator778.personastandin.service.MediaStorageServiceImpl: ERROR
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%logger{36}] - %msg%n"
+
+# Kafka
+kafka:
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+# Chia Media Storage
+media:
+  storageDirectory: ./media-dev

@@ -1,0 +1,55 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+/media/
+/media-dev/
+/test-media/
+/logs/
+/.env
+/.env.template
+/tdlib_db/
+/tdlib_files/
+/tdlib-files/
+/tdlib-sessions/
+/Telegram_scaner/logs/
+/Telegram_scaner/.env
+/Telegram_scaner/data/*.session
+/Telegram_scaner/data/*.session-journal
+/.idea/
+/.mcp.json
+/.claude/settings.local.json

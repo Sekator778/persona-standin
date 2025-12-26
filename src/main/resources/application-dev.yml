@@ -1,0 +1,93 @@
+# =============================================================================
+# DEVELOPMENT ENVIRONMENT CONFIGURATION
+# =============================================================================
+# This profile is used for local development.
+# It includes development-friendly settings and uses local services.
+
+spring:
+
+  # Development R2DBC Configuration
+  r2dbc:
+    url: ${DATABASE_R2DBC_URL:r2dbc:postgresql://localhost:5432/news_aggregator_db?schema=bot}
+    username: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+  
+  # Development Liquibase Settings
+  liquibase:
+    url: ${DATABASE_JDBC_URL:jdbc:postgresql://localhost:5432/news_aggregator_db?schema=bot} # Liquibase still needs a JDBC URL
+    user: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+
+# Development Server Configuration
+server:
+  port: 8099
+
+app:
+  http:
+    enabled: true
+
+# Development API Keys (provide via env vars, do not commit real keys)
+openai:
+  apiKey: ${OPENAI_API_KEY:}
+
+deepseek:
+  apiKey: ${DEEPSEEK_API_KEY:}
+
+# Development Telegram Configuration
+telegram:
+  allowedCommandChatId: ${TELEGRAM_ALLOWED_COMMAND_CHAT_ID:}
+  sharedFilesDirectory: "./tdlib-files/shared"
+  accounts:
+    - botId: ${TELEGRAM_ACCOUNT1_BOT_ID:bot-1}
+      apiId: ${TELEGRAM_ACCOUNT1_API_ID:}
+      apiHash: ${TELEGRAM_ACCOUNT1_API_HASH:}
+      phoneNumber: ${TELEGRAM_ACCOUNT1_PHONE_NUMBER:}
+      sessionsDirectory: ${TELEGRAM_ACCOUNT1_SESSIONS_DIR:./tdlib-sessions/bot-1}
+      filesDirectory: ""
+    - botId: ${TELEGRAM_ACCOUNT2_BOT_ID:bot-2}
+      apiId: ${TELEGRAM_ACCOUNT2_API_ID:}
+      apiHash: ${TELEGRAM_ACCOUNT2_API_HASH:}
+      phoneNumber: ${TELEGRAM_ACCOUNT2_PHONE_NUMBER:}
+      sessionsDirectory: ${TELEGRAM_ACCOUNT2_SESSIONS_DIR:./tdlib-sessions/bot-2}
+      filesDirectory: ""
+
+bot:
+  persona-ids: ${BOT_PERSONA_IDS:"[123456789]"}
+
+
+# Development LLM Configuration
+llm:
+  service:
+    enhanced:
+      enabled: true
+
+# Development Logging
+logging:
+  level:
+    root: INFO
+    org.springframework.data.r2dbc: ERROR
+    io.github.sekator778.personastandin: INFO
+    io.github.sekator778.personastandin.service: INFO
+    io.github.sekator778.personastandin.service.config: INFO
+    io.github.sekator778.personastandin.service.config.initialization: INFO
+    io.github.sekator778.personastandin.service.persistence.MessagePersistenceServiceImpl: DEBUG
+    org.springframework.web: ERROR
+    org:
+      springframework:
+        beans: ERROR
+        context: ERROR
+        r2dbc: ERROR
+        transaction: ERROR
+    io.r2dbc: ERROR
+    io.github.sekator778.personastandin.service.KafkaMessageConsumerService: ERROR
+    io.github.sekator778.personastandin.service.MediaStorageServiceImpl: ERROR
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Development Kafka (local)
+kafka:
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+# Development Media Storage
+media:
+  storageDirectory: ./media-dev
